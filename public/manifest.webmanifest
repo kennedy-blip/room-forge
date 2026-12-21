@@ -1,0 +1,11 @@
+{
+  "name": "ROOM-FORGE Space Planning Studio",
+  "short_name": "ROOM-FORGE",
+  "description": "Offline-first floor planning and interior layout studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "icons": []
+}
