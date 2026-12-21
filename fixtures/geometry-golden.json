@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "units": "mm",
+  "cases": [
+    { "name": "standard-room", "points": [[0,0],[4000,0],[4000,3000],[0,3000]], "areaMm2": 12000000, "areaM2": 12 },
+    { "name": "offset-room", "points": [[500,700],[3500,700],[3500,2700],[500,2700]], "areaMm2": 6000000, "areaM2": 6 }
+  ]
+}
