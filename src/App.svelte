@@ -13,6 +13,7 @@
   let zoom = $state(0.12);
   let showHelp = $state(false);
   const projectId = 'local-project';
+  const projectRecord = { id: projectId, kind: 'project', title: 'Untitled project', measurementSystem: 'metric', floors: [{ id: 'ground', name: 'Ground floor', elevationMm: 0 }], activeFloor: 'ground', createdAt: Date.now(), updatedAt: Date.now() };
 
   onMount(async () => {
     try {
@@ -28,7 +29,8 @@
   async function persistRoom(room) {
     const db = await openDatabase();
     await new Promise((resolve, reject) => {
-      const tx = db.transaction(['geometry'], 'readwrite');
+      const tx = db.transaction(['projects', 'geometry'], 'readwrite');
+      tx.objectStore('projects').put({ ...projectRecord, updatedAt: Date.now() });
       tx.objectStore('geometry').put(room);
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
@@ -110,7 +112,7 @@
     <section class="studio">
       <div class="studio-heading">
         <div><div class="eyebrow">YOUR DESIGN SPACE</div><h1>Blueprint <span>studio</span></h1><p>Plan a room. Shape a space. Make every millimeter count.</p></div>
-        <div class="project-chip"><span class="project-icon">⌂</span><div><small>ACTIVE PROJECT</small><strong>Untitled residence</strong></div><span class="chip-dot"></span></div>
+        <div class="project-chip"><span class="project-icon">⌂</span><div><small>ACTIVE PROJECT</small><strong>Untitled project</strong></div><span class="chip-dot"></span></div>
       </div>
 
       <div class="toolbar">
