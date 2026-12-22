@@ -104,6 +104,7 @@
       wallFinishes: {}, floorFinish: floorFinishChoice, createdAt: Date.now()
     };
     try {
+      await persistRecord('projects', { ...projectRecord, updatedAt: Date.now() });
       await persistRecord('geometry', room);
       rooms = [...rooms, room];
       selected = room.id;
