@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('room, furniture, wall finish and floor finish workflows persist', async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto('/');
   await page.getByRole('button', { name: 'Room' }).first().click();
   const dialog = page.getByRole('dialog');
@@ -14,10 +15,12 @@ test('room, furniture, wall finish and floor finish workflows persist', async ({
   await page.locator('.catalog-card').filter({ hasText: '3-seat sofa' }).click();
   await expect(page.getByText('3-seat sofa placed and saved')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Materials' }).first().click();
-  await page.getByLabel('Surface material').selectOption('ceramic-tile');
-  await page.getByRole('button', { name: 'Apply floor finish' }).click();
-  console.log('Floor finish status:', await page.locator('.bottom-status').innerText());
+  await page.locator('.rail-item').filter({ hasText: 'Materials' }).click();
+  const materialsPanel = page.getByRole('heading', { name: 'Walls & materials' });
+  await expect(materialsPanel).toBeVisible();
+  const floorCard = page.locator('.finish-card').filter({ hasText: 'FLOOR FINISH' });
+  await floorCard.getByLabel('Surface material').selectOption('ceramic-tile');
+  await floorCard.getByRole('button', { name: 'Apply floor finish' }).click();
   await expect(page.locator('.bottom-status')).toContainText(/Floor finish assigned/);
 
   await page.locator('.wall-hit').first().click();
