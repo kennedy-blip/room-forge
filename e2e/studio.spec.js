@@ -36,10 +36,11 @@ test('room, furniture, wall finish and floor finish workflows persist', async ({
     await expect(page.locator('.bottom-status')).toContainText(/Floor finish assigned/, { timeout: 10000 });
   });
 
-  await test.step('assign and persist a wall finish', async () => {
-    await page.locator('.wall-hit').first().click();
-    await page.getByLabel('Finish').selectOption('wall-tile');
-    await page.getByRole('button', { name: 'Apply to selected wall' }).click();
+  await test.step('assign and persist a wall finish using the accessible wall selector', async () => {
+    const wallCard = page.locator('.finish-card').filter({ hasText: 'WALL FINISH' });
+    await wallCard.getByLabel('Wall segment').selectOption('0');
+    await wallCard.getByLabel('Finish').selectOption('wall-tile');
+    await wallCard.getByRole('button', { name: 'Apply to selected wall' }).click();
     await expect(page.locator('.bottom-status')).toContainText(/Wall 1 finish and height saved/, { timeout: 10000 });
   });
 
