@@ -25,6 +25,6 @@ test('room, furniture, wall finish and floor finish workflows persist', async ({
   await expect(page.getByText(/Wall 1 finish and height saved/)).toBeVisible();
 
   await page.reload();
-  await expect(page.getByText('QA Living Room')).toBeVisible();
-  await expect(page.getByText('3-seat sofa')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'QA Living Room' })).toBeVisible();
+  await expect(page.locator('.inspector').getByRole('button', { name: /3-seat sofa/ })).toBeVisible();
 });
