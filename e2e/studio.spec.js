@@ -46,8 +46,8 @@ test('room, furniture, wall finish and floor finish workflows persist', async ({
 
   await test.step('reload and verify saved project state', async () => {
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'QA Living Room' })).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('.inspector')).toContainText('3-seat sofa', { timeout: 10000 });
+    await expect(page.locator('.room-row').filter({ hasText: 'QA Living Room' })).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.inspector-section').filter({ hasText: 'FURNITURE INVENTORY' })).toContainText('3-seat sofa', { timeout: 10000 });
   });
 
   expect(browserErrors, 'browser console/page errors').toEqual([]);
