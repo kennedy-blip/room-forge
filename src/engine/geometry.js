@@ -70,3 +70,33 @@ export function bounds(points) {
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
   return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), depth: Math.max(...ys) - Math.min(...ys) };
 }
+
+export function wallAreaSquareMeters(points, heightMm) {
+  validateOrthogonalPolygon(points);
+  positiveInteger(heightMm, 'wall height');
+  let perimeter = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], b = points[(i + 1) % points.length];
+    perimeter += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+  }
+  return perimeter * heightMm / 1_000_000;
+}
+
+export function materialQuantity(areaM2, coveragePerUnit, wasteFraction = 0) {
+  if (!Number.isFinite(areaM2) || areaM2 < 0) throw new RangeError('Area must be a non-negative number');
+  if (!Number.isFinite(coveragePerUnit) || coveragePerUnit <= 0) throw new RangeError('Coverage must be greater than zero');
+  if (!Number.isFinite(wasteFraction) || wasteFraction < 0 || wasteFraction > 1) throw new RangeError('Waste fraction must be between zero and one');
+  return Math.ceil((areaM2 * (1 + wasteFraction)) / coveragePerUnit);
+}
+
+export function furnitureFitsRoom(item, points) {
+  validateOrthogonalPolygon(points);
+  for (const key of ['xMm', 'yMm', 'widthMm', 'depthMm']) {
+    if (!Number.isSafeInteger(item[key])) throw new TypeError(`Furniture ${key} must be an integer millimeter value`);
+  }
+  if (item.widthMm <= 0 || item.depthMm <= 0) return false;
+  const box = bounds(points);
+  return item.xMm >= box.x && item.yMm >= box.y &&
+    item.xMm + item.widthMm <= box.x + box.width &&
+    item.yMm + item.depthMm <= box.y + box.depth;
+}
