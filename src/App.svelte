@@ -45,14 +45,14 @@
   let floorFinishChoice = $state('polished-concrete');
   let wallFinishChoice = $state('interior-paint');
 
-  $: selectedRoom = rooms.find(item => item.id === selected) ?? null;
-  $: roomFurniture = furniture.filter(item => item.roomId === selected);
-  $: totalFloorArea = rooms.reduce((sum, room) => sum + roomArea(room), 0);
-  $: totalWallArea = rooms.reduce((sum, room) => sum + wallAreaSquareMeters(room.points, Number(wallHeight)), 0);
-  $: currentFloorFinish = floorFinishes.find(item => item.id === (selectedRoom?.floorFinish ?? floorFinishChoice)) ?? floorFinishes[0];
-  $: currentWallFinish = wallFinishes.find(item => item.id === wallFinishChoice) ?? wallFinishes[0];
-  $: floorQuantity = materialQuantity(totalFloorArea, currentFloorFinish.coverage, currentFloorFinish.waste);
-  $: wallQuantity = materialQuantity(totalWallArea, currentWallFinish.coverage, currentWallFinish.waste);
+  let selectedRoom = $derived(rooms.find(item => item.id === selected) ?? null);
+  let roomFurniture = $derived(furniture.filter(item => item.roomId === selected));
+  let totalFloorArea = $derived(rooms.reduce((sum, room) => sum + roomArea(room), 0));
+  let totalWallArea = $derived(rooms.reduce((sum, room) => sum + wallAreaSquareMeters(room.points, room.wallHeightMm ?? 2700), 0));
+  let currentFloorFinish = $derived(floorFinishes.find(item => item.id === (selectedRoom?.floorFinish ?? floorFinishChoice)) ?? floorFinishes[0]);
+  let currentWallFinish = $derived(wallFinishes.find(item => item.id === wallFinishChoice) ?? wallFinishes[0]);
+  let floorQuantity = $derived(materialQuantity(totalFloorArea, currentFloorFinish.coverage, currentFloorFinish.waste));
+  let wallQuantity = $derived(materialQuantity(totalWallArea, currentWallFinish.coverage, currentWallFinish.waste));
 
   onMount(async () => {
     try {
