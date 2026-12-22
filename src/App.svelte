@@ -71,7 +71,8 @@
     const db = await openDatabase();
     await new Promise((resolve, reject) => {
       const tx = db.transaction([storeName], 'readwrite');
-      tx.objectStore(storeName).put(record);
+      const plainRecord = structuredClone($state.snapshot(record));
+      tx.objectStore(storeName).put(plainRecord);
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error ?? new Error('Save cancelled'));
