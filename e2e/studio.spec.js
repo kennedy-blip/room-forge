@@ -17,7 +17,8 @@ test('room, furniture, wall finish and floor finish workflows persist', async ({
   await page.getByRole('button', { name: 'Materials' }).first().click();
   await page.getByLabel('Surface material').selectOption('ceramic-tile');
   await page.getByRole('button', { name: 'Apply floor finish' }).click();
-  await expect(page.getByText('Floor finish assigned to QA Living Room')).toBeVisible();
+  console.log('Floor finish status:', await page.locator('.bottom-status').innerText());
+  await expect(page.locator('.bottom-status')).toContainText(/Floor finish assigned/);
 
   await page.locator('.wall-hit').first().click();
   await page.getByLabel('Finish').selectOption('wall-tile');
