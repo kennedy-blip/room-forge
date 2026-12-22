@@ -277,7 +277,7 @@
               {/each}
               <text x={250 + (room.points[0][0] + room.points[2][0]) / 2 * zoom} y={120 + (room.points[0][1] + room.points[2][1]) / 2 * zoom - 10} text-anchor="middle" fill="#e4f2f1" font-size="18" font-weight="600">{room.name}</text>
               <text x={250 + (room.points[0][0] + room.points[2][0]) / 2 * zoom} y={120 + (room.points[0][1] + room.points[2][1]) / 2 * zoom + 14} text-anchor="middle" fill="#8ca6ad" font-size="12">{room.widthMm} × {room.depthMm} mm</text>
-              <rect x={250 + room.points[0][0] * zoom} y={120 + room.points[0][1] * zoom} width={room.widthMm * zoom} height={room.depthMm * zoom} fill="transparent" stroke="transparent" onclick={() => selected = room.id}/>
+              <rect x={250 + room.points[0][0] * zoom} y={120 + room.points[0][1] * zoom} width={room.widthMm * zoom} height={room.depthMm * zoom} fill="transparent" stroke="transparent" pointer-events="none"/>
             </g>
           {/each}
           {#each furniture as item}
