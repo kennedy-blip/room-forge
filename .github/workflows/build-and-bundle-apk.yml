@@ -25,3 +25,7 @@ jobs:
       - name: Test Python geometry mirror
         run: PYTHONPATH=engine-py python -m unittest discover -s engine-py/tests -v
       - run: npm run build
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+      - name: Run browser workflow tests
+        run: npx playwright test
