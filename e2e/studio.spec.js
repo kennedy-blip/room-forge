@@ -8,7 +8,7 @@ test('room, furniture, wall finish and floor finish workflows persist', async ({
   await dialog.locator('input').nth(1).fill('4200');
   await dialog.locator('input').nth(2).fill('3600');
   await dialog.getByRole('button', { name: /Create room/ }).click();
-  await expect(page.getByText('QA Living Room')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'QA Living Room' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Furniture' }).first().click();
   await page.locator('.catalog-card').filter({ hasText: '3-seat sofa' }).click();
