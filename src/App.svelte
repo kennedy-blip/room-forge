@@ -60,7 +60,13 @@
       const tx = db.transaction(['geometry', 'objects'], 'readonly');
       const geometryRequest = tx.objectStore('geometry').getAll();
       const objectsRequest = tx.objectStore('objects').getAll();
-      geometryRequest.onsuccess = () => { rooms = geometryRequest.result.filter(item => item.kind === 'room'); };
+      geometryRequest.onsuccess = () => {
+        const loadedRooms = geometryRequest.result.filter(item => item.kind === 'room');
+        rooms = loadedRooms;
+        // Restore a useful active selection after a reload so the inspector and
+        // room-specific furniture/material controls are immediately available.
+        if (!selected && loadedRooms.length) selected = loadedRooms[0].id;
+      };
       objectsRequest.onsuccess = () => { furniture = objectsRequest.result.filter(item => item.kind === 'furniture'); };
       tx.oncomplete = () => db.close();
       tx.onerror = () => { status = 'Could not read the local plan'; db.close(); };
